@@ -7,7 +7,7 @@
 package anchor_idl
 
 import (
-	"gno.land/p/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/togokit/v0"
+	"gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0"
 )
 
 // togoUnfinished makes Render show a warning. Set it to false once every

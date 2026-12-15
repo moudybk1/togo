@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	"gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1"
+	"gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1"
 )
 
 // One poll, two candidates, two votes from two addresses, one double vote.
@@ -36,12 +36,12 @@ func main(cur realm) {
 //
 // | Candidate | Votes | Share |  |
 // | --- | --- | --- | --- |
-// | Escrow | 1 | 50% | [Vote](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1$help&func=Vote&candidate=Escrow&pollId=1) |
-// | Staking | 1 | 50% | [Vote](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1$help&func=Vote&candidate=Staking&pollId=1) |
+// | Escrow | 1 | 50% | [Vote](/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1$help&func=Vote&candidate=Escrow&pollId=1) |
+// | Staking | 1 | 50% | [Vote](/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1$help&func=Vote&candidate=Staking&pollId=1) |
 //
 // Poll 1, created by g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh
 //
-// [Add a candidate](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1$help&func=AddCandidate&pollId=1) (poll creator only) · [All polls](/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1)
+// [Add a candidate](/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1$help&func=AddCandidate&pollId=1) (poll creator only) · [All polls](/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1)
 
 // Events:
 // [
@@ -61,7 +61,7 @@ func main(cur realm) {
 //         "value": "253402300799"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1"
+//     "pkg_path": "gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1"
 //   },
 //   {
 //     "type": "CandidateAdded",
@@ -75,7 +75,7 @@ func main(cur realm) {
 //         "value": "Escrow"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1"
+//     "pkg_path": "gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1"
 //   },
 //   {
 //     "type": "CandidateAdded",
@@ -89,7 +89,7 @@ func main(cur realm) {
 //         "value": "Staking"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1"
+//     "pkg_path": "gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1"
 //   },
 //   {
 //     "type": "VoteCast",
@@ -107,7 +107,7 @@ func main(cur realm) {
 //         "value": "g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1"
+//     "pkg_path": "gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1"
 //   },
 //   {
 //     "type": "VoteCast",
@@ -125,6 +125,6 @@ func main(cur realm) {
 //         "value": "g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu"
 //       }
 //     ],
-//     "pkg_path": "gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1"
+//     "pkg_path": "gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1"
 //   }
 // ]

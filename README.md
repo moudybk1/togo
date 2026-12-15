@@ -20,8 +20,8 @@ next: gno test ./gno/r/voting/v1
 
 | Package | Path | Status |
 | --- | --- | --- |
-| togokit, the helper package | `gno.land/p/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/togokit/v0` | not deployed yet |
-| voting, the example realm | `gno.land/r/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5/voting/v1` | not deployed yet |
+| togokit, the helper package | `gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0` | not deployed yet |
+| voting, the example realm | `gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1` | not deployed yet |
 
 Until togokit is deployed, `gno test` can only find it inside this repository, which holds its source.
 
