@@ -1,0 +1,2191 @@
+{
+  "address": "Edge111111111111111111111111111111111111111",
+  "metadata": {
+    "name": "edge-cases",
+    "version": "0.1.0x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+    "spec": "0.1.0",
+    "description": "Hostile names, keywords, every type. x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//"
+  },
+  "docs": [
+    "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//"
+  ],
+  "instructions": [
+    {
+      "name": "create_vault",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ],
+      "docs": [
+        "Docs with */ and `ticks`",
+        "// Output:\nsecond line\r\nthirdx`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//"
+      ]
+    },
+    {
+      "name": "vault",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "all_types",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "a_bool",
+          "type": "bool"
+        },
+        {
+          "name": "a_u8",
+          "type": "u8"
+        },
+        {
+          "name": "a_i8",
+          "type": "i8"
+        },
+        {
+          "name": "a_u16",
+          "type": "u16"
+        },
+        {
+          "name": "a_i16",
+          "type": "i16"
+        },
+        {
+          "name": "a_u32",
+          "type": "u32"
+        },
+        {
+          "name": "a_i32",
+          "type": "i32"
+        },
+        {
+          "name": "a_u64",
+          "type": "u64"
+        },
+        {
+          "name": "a_i64",
+          "type": "i64"
+        },
+        {
+          "name": "a_f32",
+          "type": "f32"
+        },
+        {
+          "name": "a_f64",
+          "type": "f64"
+        },
+        {
+          "name": "a_string",
+          "type": "string"
+        },
+        {
+          "name": "a_bytes",
+          "type": "bytes"
+        },
+        {
+          "name": "a_pubkey",
+          "type": "pubkey"
+        },
+        {
+          "name": "o_bool",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "o_u8",
+          "type": {
+            "option": "u8"
+          }
+        },
+        {
+          "name": "o_i8",
+          "type": {
+            "option": "i8"
+          }
+        },
+        {
+          "name": "o_u16",
+          "type": {
+            "option": "u16"
+          }
+        },
+        {
+          "name": "o_i16",
+          "type": {
+            "option": "i16"
+          }
+        },
+        {
+          "name": "o_u32",
+          "type": {
+            "option": "u32"
+          }
+        },
+        {
+          "name": "o_i32",
+          "type": {
+            "option": "i32"
+          }
+        },
+        {
+          "name": "o_u64",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "o_i64",
+          "type": {
+            "option": "i64"
+          }
+        },
+        {
+          "name": "o_f32",
+          "type": {
+            "option": "f32"
+          }
+        },
+        {
+          "name": "o_f64",
+          "type": {
+            "option": "f64"
+          }
+        },
+        {
+          "name": "o_string",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "o_bytes",
+          "type": {
+            "option": "bytes"
+          }
+        },
+        {
+          "name": "o_pubkey",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "v_bool",
+          "type": {
+            "vec": "bool"
+          }
+        },
+        {
+          "name": "v_u8",
+          "type": {
+            "vec": "u8"
+          }
+        },
+        {
+          "name": "v_i8",
+          "type": {
+            "vec": "i8"
+          }
+        },
+        {
+          "name": "v_u16",
+          "type": {
+            "vec": "u16"
+          }
+        },
+        {
+          "name": "v_i16",
+          "type": {
+            "vec": "i16"
+          }
+        },
+        {
+          "name": "v_u32",
+          "type": {
+            "vec": "u32"
+          }
+        },
+        {
+          "name": "v_i32",
+          "type": {
+            "vec": "i32"
+          }
+        },
+        {
+          "name": "v_u64",
+          "type": {
+            "vec": "u64"
+          }
+        },
+        {
+          "name": "v_i64",
+          "type": {
+            "vec": "i64"
+          }
+        },
+        {
+          "name": "v_f32",
+          "type": {
+            "vec": "f32"
+          }
+        },
+        {
+          "name": "v_f64",
+          "type": {
+            "vec": "f64"
+          }
+        },
+        {
+          "name": "v_string",
+          "type": {
+            "vec": "string"
+          }
+        },
+        {
+          "name": "v_bytes",
+          "type": {
+            "vec": "bytes"
+          }
+        },
+        {
+          "name": "v_pubkey",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "func",
+          "signer": true
+        },
+        {
+          "name": "realm"
+        },
+        {
+          "name": "cross",
+          "optional": true
+        }
+      ],
+      "args": [
+        {
+          "name": "address",
+          "type": "pubkey"
+        },
+        {
+          "name": "range",
+          "type": "u8"
+        },
+        {
+          "name": "cur",
+          "type": "string"
+        },
+        {
+          "name": "string",
+          "type": "string"
+        },
+        {
+          "name": "togokit",
+          "type": "u64"
+        },
+        {
+          "name": "strconv",
+          "type": "bool"
+        },
+        {
+          "name": "len",
+          "type": "i8"
+        },
+        {
+          "name": "v",
+          "type": "bytes"
+        },
+        {
+          "name": "t",
+          "type": "u16"
+        },
+        {
+          "name": "i",
+          "type": "i64"
+        },
+        {
+          "name": "result",
+          "type": "bool"
+        },
+        {
+          "name": "vaults",
+          "type": "u32"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+          "type": "string"
+        },
+        {
+          "name": "ünï",
+          "type": "u8"
+        },
+        {
+          "name": "1st",
+          "type": "u8"
+        },
+        {
+          "name": "-",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "render",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "test_render",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "main",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "new_item",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "get_vault",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "caller",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "stranger",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "nested_args",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "item",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "arg",
+                "path": "params.inner.id"
+              },
+              {
+                "kind": "arg",
+                "path": "params.side"
+              },
+              {
+                "kind": "arg",
+                "path": "params.hash"
+              },
+              {
+                "kind": "arg",
+                "path": "tag"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "Params"
+            }
+          }
+        },
+        {
+          "name": "tag",
+          "type": {
+            "array": [
+              "u8",
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "struct_lists",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "items",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "Item"
+              }
+            }
+          }
+        },
+        {
+          "name": "maybe",
+          "type": {
+            "option": {
+              "defined": {
+                "name": "Inner"
+              }
+            }
+          }
+        },
+        {
+          "name": "grid",
+          "type": {
+            "array": [
+              {
+                "array": [
+                  "u16",
+                  2
+                ]
+              },
+              3
+            ]
+          }
+        },
+        {
+          "name": "wide",
+          "type": {
+            "defined": {
+              "name": "Wide"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "defined": {
+          "name": "Inner"
+        }
+      }
+    },
+    {
+      "name": "unsupported",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "big",
+          "type": "u128"
+        },
+        {
+          "name": "data",
+          "type": {
+            "defined": {
+              "name": "DataEnum"
+            }
+          }
+        },
+        {
+          "name": "gen",
+          "type": {
+            "defined": {
+              "name": "Generic",
+              "generics": [
+                {
+                  "kind": "type",
+                  "type": "u8"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "odd",
+          "type": {
+            "coption": "u8"
+          }
+        },
+        {
+          "name": "huge",
+          "type": {
+            "array": [
+              {
+                "array": [
+                  "u8",
+                  4000000000
+                ]
+              },
+              4000000000
+            ]
+          }
+        },
+        {
+          "name": "ok",
+          "type": "u8"
+        }
+      ],
+      "returns": "u128"
+    },
+    {
+      "name": "fixed",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "address": "Adm1n11111111111111111111111111111111111111"
+        },
+        {
+          "name": "treasury",
+          "address": "Trea5ury1111111111111111111111111111111111"
+        },
+        {
+          "name": "gno_account",
+          "address": "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fixed_gno",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "address": "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "transfer",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "from"
+          ]
+        },
+        {
+          "name": "from",
+          "writable": true
+        },
+        {
+          "name": "to",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "from_key",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "groups",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "common",
+          "accounts": [
+            {
+              "name": "authority",
+              "signer": true,
+              "relations": [
+                "vault"
+              ]
+            },
+            {
+              "name": "vault",
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      255,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "authority"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "deep",
+              "accounts": [
+                {
+                  "name": "vault",
+                  "writable": true,
+                  "pda": {
+                    "seeds": [
+                      {
+                        "kind": "account",
+                        "path": "authority"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vault",
+          "optional": true,
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "self_seed",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "item",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cycle",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "item"
+              }
+            ]
+          }
+        },
+        {
+          "name": "item",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "child_of",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  65
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "item",
+          "relations": [
+            "vault"
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "missing",
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Item",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Keyed",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Recursive",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Everything",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+      "discriminator": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Render",
+      "msg": "say \"hi\"x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//"
+    },
+    {
+      "code": 6001,
+      "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+      "msg": ""
+    },
+    {
+      "code": 6002,
+      "name": "type"
+    },
+    {
+      "code": 4294967295,
+      "name": "Huge",
+      "msg": "%s %d"
+    }
+  ],
+  "types": [
+    {
+      "name": "Vault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "item",
+            "type": "pubkey"
+          },
+          {
+            "name": "big",
+            "type": "u128"
+          },
+          {
+            "name": "type",
+            "type": "u8"
+          },
+          {
+            "name": "json",
+            "type": "string"
+          },
+          {
+            "name": "rows",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Item",
+      "docs": [
+        "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "tags",
+            "type": {
+              "vec": {
+                "option": "string"
+              }
+            }
+          },
+          {
+            "name": "grid",
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u16",
+                    2
+                  ]
+                },
+                2
+              ]
+            }
+          },
+          {
+            "name": "inner",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "Inner"
+                }
+              }
+            }
+          },
+          {
+            "name": "hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "hashes",
+            "type": {
+              "vec": {
+                "array": [
+                  "u8",
+                  4
+                ]
+              }
+            }
+          },
+          {
+            "name": "data",
+            "type": {
+              "defined": {
+                "name": "DataEnum"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Keyed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "a_bool",
+            "type": "bool"
+          },
+          {
+            "name": "a_u8",
+            "type": "u8"
+          },
+          {
+            "name": "a_i8",
+            "type": "i8"
+          },
+          {
+            "name": "a_u16",
+            "type": "u16"
+          },
+          {
+            "name": "a_i16",
+            "type": "i16"
+          },
+          {
+            "name": "a_u32",
+            "type": "u32"
+          },
+          {
+            "name": "a_i32",
+            "type": "i32"
+          },
+          {
+            "name": "a_u64",
+            "type": "u64"
+          },
+          {
+            "name": "a_i64",
+            "type": "i64"
+          },
+          {
+            "name": "a_f32",
+            "type": "f32"
+          },
+          {
+            "name": "a_f64",
+            "type": "f64"
+          },
+          {
+            "name": "a_string",
+            "type": "string"
+          },
+          {
+            "name": "a_bytes",
+            "type": "bytes"
+          },
+          {
+            "name": "a_pubkey",
+            "type": "pubkey"
+          },
+          {
+            "name": "o_bool",
+            "type": {
+              "option": "bool"
+            }
+          },
+          {
+            "name": "o_u8",
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "o_i8",
+            "type": {
+              "option": "i8"
+            }
+          },
+          {
+            "name": "o_u16",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "o_i16",
+            "type": {
+              "option": "i16"
+            }
+          },
+          {
+            "name": "o_u32",
+            "type": {
+              "option": "u32"
+            }
+          },
+          {
+            "name": "o_i32",
+            "type": {
+              "option": "i32"
+            }
+          },
+          {
+            "name": "o_u64",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "o_i64",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "o_f32",
+            "type": {
+              "option": "f32"
+            }
+          },
+          {
+            "name": "o_f64",
+            "type": {
+              "option": "f64"
+            }
+          },
+          {
+            "name": "o_string",
+            "type": {
+              "option": "string"
+            }
+          },
+          {
+            "name": "o_bytes",
+            "type": {
+              "option": "bytes"
+            }
+          },
+          {
+            "name": "o_pubkey",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "v_bool",
+            "type": {
+              "vec": "bool"
+            }
+          },
+          {
+            "name": "v_u8",
+            "type": {
+              "vec": "u8"
+            }
+          },
+          {
+            "name": "v_i8",
+            "type": {
+              "vec": "i8"
+            }
+          },
+          {
+            "name": "v_u16",
+            "type": {
+              "vec": "u16"
+            }
+          },
+          {
+            "name": "v_i16",
+            "type": {
+              "vec": "i16"
+            }
+          },
+          {
+            "name": "v_u32",
+            "type": {
+              "vec": "u32"
+            }
+          },
+          {
+            "name": "v_i32",
+            "type": {
+              "vec": "i32"
+            }
+          },
+          {
+            "name": "v_u64",
+            "type": {
+              "vec": "u64"
+            }
+          },
+          {
+            "name": "v_i64",
+            "type": {
+              "vec": "i64"
+            }
+          },
+          {
+            "name": "v_f32",
+            "type": {
+              "vec": "f32"
+            }
+          },
+          {
+            "name": "v_f64",
+            "type": {
+              "vec": "f64"
+            }
+          },
+          {
+            "name": "v_string",
+            "type": {
+              "vec": "string"
+            }
+          },
+          {
+            "name": "v_bytes",
+            "type": {
+              "vec": "bytes"
+            }
+          },
+          {
+            "name": "v_pubkey",
+            "type": {
+              "vec": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recursive",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "children",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Recursive"
+                }
+              }
+            }
+          },
+          {
+            "name": "parent",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "Recursive"
+                }
+              }
+            }
+          },
+          {
+            "name": "a-b",
+            "type": "u8"
+          },
+          {
+            "name": "a_b",
+            "type": "u8"
+          },
+          {
+            "name": "aB",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Inner",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "alias",
+            "type": {
+              "defined": {
+                "name": "Alias"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alias",
+      "type": {
+        "kind": "type",
+        "alias": {
+          "option": "u32"
+        }
+      }
+    },
+    {
+      "name": "Params",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "inner",
+            "type": {
+              "defined": {
+                "name": "Inner"
+              }
+            }
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "hash",
+            "type": "bytes"
+          },
+          {
+            "name": "list",
+            "type": {
+              "vec": "i16"
+            }
+          },
+          {
+            "name": "big",
+            "type": "i256"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pair",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          "u64",
+          {
+            "vec": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unit",
+      "type": {
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "Wide",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "f0",
+            "type": "u8"
+          },
+          {
+            "name": "f1",
+            "type": "u8"
+          },
+          {
+            "name": "f2",
+            "type": "u8"
+          },
+          {
+            "name": "f3",
+            "type": "u8"
+          },
+          {
+            "name": "f4",
+            "type": "u8"
+          },
+          {
+            "name": "f5",
+            "type": "u8"
+          },
+          {
+            "name": "f6",
+            "type": "u8"
+          },
+          {
+            "name": "f7",
+            "type": "u8"
+          },
+          {
+            "name": "f8",
+            "type": "u8"
+          },
+          {
+            "name": "f9",
+            "type": "u8"
+          },
+          {
+            "name": "f10",
+            "type": "u8"
+          },
+          {
+            "name": "f11",
+            "type": "u8"
+          },
+          {
+            "name": "f12",
+            "type": "u8"
+          },
+          {
+            "name": "f13",
+            "type": "u8"
+          },
+          {
+            "name": "f14",
+            "type": "u8"
+          },
+          {
+            "name": "f15",
+            "type": "u8"
+          },
+          {
+            "name": "f16",
+            "type": "u8"
+          },
+          {
+            "name": "f17",
+            "type": "u8"
+          },
+          {
+            "name": "f18",
+            "type": "u8"
+          },
+          {
+            "name": "f19",
+            "type": "u8"
+          },
+          {
+            "name": "f20",
+            "type": "u8"
+          },
+          {
+            "name": "f21",
+            "type": "u8"
+          },
+          {
+            "name": "f22",
+            "type": "u8"
+          },
+          {
+            "name": "f23",
+            "type": "u8"
+          },
+          {
+            "name": "f24",
+            "type": "u8"
+          },
+          {
+            "name": "f25",
+            "type": "u8"
+          },
+          {
+            "name": "f26",
+            "type": "u8"
+          },
+          {
+            "name": "f27",
+            "type": "u8"
+          },
+          {
+            "name": "f28",
+            "type": "u8"
+          },
+          {
+            "name": "f29",
+            "type": "u8"
+          },
+          {
+            "name": "f30",
+            "type": "u8"
+          },
+          {
+            "name": "f31",
+            "type": "u8"
+          },
+          {
+            "name": "f32",
+            "type": "u8"
+          },
+          {
+            "name": "f33",
+            "type": "u8"
+          },
+          {
+            "name": "f34",
+            "type": "u8"
+          },
+          {
+            "name": "f35",
+            "type": "u8"
+          },
+          {
+            "name": "f36",
+            "type": "u8"
+          },
+          {
+            "name": "f37",
+            "type": "u8"
+          },
+          {
+            "name": "f38",
+            "type": "u8"
+          },
+          {
+            "name": "f39",
+            "type": "u8"
+          },
+          {
+            "name": "f40",
+            "type": "u8"
+          },
+          {
+            "name": "f41",
+            "type": "u8"
+          },
+          {
+            "name": "f42",
+            "type": "u8"
+          },
+          {
+            "name": "f43",
+            "type": "u8"
+          },
+          {
+            "name": "f44",
+            "type": "u8"
+          },
+          {
+            "name": "f45",
+            "type": "u8"
+          },
+          {
+            "name": "f46",
+            "type": "u8"
+          },
+          {
+            "name": "f47",
+            "type": "u8"
+          },
+          {
+            "name": "f48",
+            "type": "u8"
+          },
+          {
+            "name": "f49",
+            "type": "u8"
+          },
+          {
+            "name": "f50",
+            "type": "u8"
+          },
+          {
+            "name": "f51",
+            "type": "u8"
+          },
+          {
+            "name": "f52",
+            "type": "u8"
+          },
+          {
+            "name": "f53",
+            "type": "u8"
+          },
+          {
+            "name": "f54",
+            "type": "u8"
+          },
+          {
+            "name": "f55",
+            "type": "u8"
+          },
+          {
+            "name": "f56",
+            "type": "u8"
+          },
+          {
+            "name": "f57",
+            "type": "u8"
+          },
+          {
+            "name": "f58",
+            "type": "u8"
+          },
+          {
+            "name": "f59",
+            "type": "u8"
+          },
+          {
+            "name": "f60",
+            "type": "u8"
+          },
+          {
+            "name": "f61",
+            "type": "u8"
+          },
+          {
+            "name": "f62",
+            "type": "u8"
+          },
+          {
+            "name": "f63",
+            "type": "u8"
+          },
+          {
+            "name": "f64",
+            "type": "u8"
+          },
+          {
+            "name": "f65",
+            "type": "u8"
+          },
+          {
+            "name": "f66",
+            "type": "u8"
+          },
+          {
+            "name": "f67",
+            "type": "u8"
+          },
+          {
+            "name": "f68",
+            "type": "u8"
+          },
+          {
+            "name": "f69",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Side",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Bid"
+          },
+          {
+            "name": "Ask"
+          },
+          {
+            "name": "type"
+          },
+          {
+            "name": "a`b"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DataEnum",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "A"
+          },
+          {
+            "name": "B",
+            "fields": [
+              "u8"
+            ]
+          },
+          {
+            "name": "C",
+            "fields": [
+              {
+                "name": "x",
+                "type": "u8"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Generic",
+      "generics": [
+        {
+          "kind": "type",
+          "name": "T"
+        }
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "x",
+            "type": {
+              "generic": "T"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Everything",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "s",
+            "type": "string"
+          },
+          {
+            "name": "item",
+            "type": {
+              "defined": {
+                "name": "Item"
+              }
+            }
+          },
+          {
+            "name": "pair",
+            "type": {
+              "defined": {
+                "name": "Pair"
+              }
+            }
+          },
+          {
+            "name": "unit",
+            "type": {
+              "defined": {
+                "name": "Unit"
+              }
+            }
+          },
+          {
+            "name": "list",
+            "type": {
+              "vec": "u64"
+            }
+          },
+          {
+            "name": "opt",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "xx`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+            "type": "u8"
+          },
+          {
+            "name": "chain",
+            "type": "u8"
+          },
+          {
+            "name": "big",
+            "type": "u256"
+          }
+        ]
+      }
+    },
+    {
+      "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "SEED",
+      "type": "bytes",
+      "value": "[118, 97]"
+    },
+    {
+      "name": "RAW",
+      "type": "bytes",
+      "value": "[0, 255]"
+    },
+    {
+      "name": "MAX",
+      "type": "u8",
+      "value": "255"
+    },
+    {
+      "name": "OVER",
+      "type": "u8",
+      "value": "256"
+    },
+    {
+      "name": "MIN",
+      "type": "i8",
+      "value": "-128"
+    },
+    {
+      "name": "UNDER",
+      "type": "i8",
+      "value": "-129"
+    },
+    {
+      "name": "BIG",
+      "type": "u64",
+      "value": "18_446_744_073_709_551_615"
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "value": "\"a\\\"b\""
+    },
+    {
+      "name": "BAD_NAME",
+      "type": "string",
+      "value": "\"+panic(\"x\")+\""
+    },
+    {
+      "name": "EXPR",
+      "type": "u64",
+      "value": "5 * 3"
+    },
+    {
+      "name": "FLAG",
+      "type": "bool",
+      "value": "true"
+    },
+    {
+      "name": "RATE",
+      "type": "f64",
+      "value": "0.25"
+    },
+    {
+      "name": "WIDE",
+      "type": "u128",
+      "value": "1"
+    },
+    {
+      "name": "KEY",
+      "type": "pubkey",
+      "value": "Adm1n11111111111111111111111111111111111111"
+    },
+    {
+      "name": "x`\"\n*/}\nfunc init() { panic(\"pwned\") }\n//",
+      "type": "u8",
+      "value": "1"
+    },
+    {
+      "name": "Vault",
+      "type": "u8",
+      "value": "2"
+    }
+  ]
+}

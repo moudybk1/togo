@@ -1,0 +1,66 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *" # daily, for the vuln job
+
+permissions:
+  contents: read
+
+env:
+  GNO_VERSION: v1.9.0 # the release running on gnoland-1
+
+jobs:
+  lint:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: stable }
+      - run: test -z "$(gofmt -l cmd internal | tee /dev/stderr)"
+      - run: go vet ./...
+
+  test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: stable }
+      - run: go test ./...
+
+  golden:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: stable }
+      - run: go test ./cmd/togo -run TestGolden -update
+      - run: git add -N testdata/golden && git diff --exit-code testdata/golden
+
+  gno:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: stable }
+      - name: Install the Gno toolchain
+        run: |
+          git clone -q --depth 1 --branch "$GNO_VERSION" https://github.com/gnolang/gno "$HOME/gno"
+          cd "$HOME/gno"
+          go install -ldflags "-X github.com/gnolang/gno/gnovm/pkg/gnoenv._GNOROOT=$HOME/gno" ./gnovm/cmd/gno
+      - run: gno lint ./...
+      - run: gno test ./...
+
+  vuln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: stable }
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
