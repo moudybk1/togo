@@ -135,6 +135,64 @@ func TestPage(t *testing.T) {
 	uassert.Equal(t, 0, count(0, -5))
 }
 
+// TestStoreModel runs a long mix of writes and removals, enough to split and
+// merge tree nodes many times, and compares the store with a plain map.
+func TestStoreModel(t *testing.T) {
+	const keys = 120
+	s := NewStore()
+	model := map[int]int{}
+	rnd := uint32(1)
+	for step := 0; step < 900; step++ {
+		rnd = rnd*1103515245 + 12345
+		k := int(rnd>>16) % keys
+		key := Seeds("k", uint8(k))
+		// Mostly grow first, mostly shrink later.
+		if grow := rnd>>8&7 < 5; grow == (step < 500) {
+			s.Set(key, step)
+			model[k] = step
+		} else {
+			_, had := model[k]
+			if s.Remove(key) != had {
+				t.Fatalf("step %d: Remove(%q) disagrees with the model", step, key)
+			}
+			delete(model, k)
+		}
+		if s.Size() != len(model) {
+			t.Fatalf("step %d: size %d, want %d", step, s.Size(), len(model))
+		}
+		if step%90 != 0 && step != 899 {
+			continue
+		}
+		for k := 0; k < keys; k++ {
+			v, ok := s.Get(Seeds("k", uint8(k)))
+			want, had := model[k]
+			if ok != had || ok && v.(int) != want {
+				t.Fatalf("step %d: Get(%d) = %v, %t; want %d, %t", step, k, v, ok, want, had)
+			}
+		}
+		// Pages and a prefix walk both return every entry once, in key order.
+		var paged, walked []string
+		for offset := 0; offset < s.Size(); offset += 7 {
+			s.Page(offset, 7, func(key string, v any) bool { paged = append(paged, key); return false })
+		}
+		s.IterateByPrefix(Seeds("k"), func(key string, v any) bool { walked = append(walked, key); return false })
+		uassert.Equal(t, len(model), len(paged))
+		uassert.Equal(t, strings.Join(paged, "|"), strings.Join(walked, "|"))
+		for i := 1; i < len(paged); i++ {
+			if paged[i-1] >= paged[i] {
+				t.Fatalf("step %d: %q is not before %q", step, paged[i-1], paged[i])
+			}
+		}
+	}
+	for k := 0; k < keys; k++ {
+		_, had := model[k]
+		uassert.Equal(t, had, s.Remove(Seeds("k", uint8(k))))
+	}
+	uassert.Equal(t, 0, s.Size())
+	s.Set("again", 1)
+	uassert.Equal(t, 1, s.MustGet("again").(int))
+}
+
 func TestRequireEq(cur realm, t *testing.T) {
 	RequireEq("a", "a", "has_one: authority")
 	uassert.PanicsWithMessage(t, cur, "Unauthorized (100): has_one: authority", func() {

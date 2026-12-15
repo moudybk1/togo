@@ -60,7 +60,7 @@ Only IDLs in the Anchor 0.30+ format work. Convert an older one first with `anch
 | Anchor | Gno |
 | --- | --- |
 | `#[program]`, instruction | a realm, one crossing function per instruction |
-| `#[account]` struct | a struct and a `togokit.Store` (an `avl.Tree`) |
+| `#[account]` struct | a struct and a `togokit.Store` (a B+ tree) |
 | PDA seeds | the store key: `togokit.Seeds("poll", pollId)` |
 | `Signer` | the caller: `togokit.Caller(0, cur)` |
 | `has_one` | `togokit.RequireEq(...)` |
