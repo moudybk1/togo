@@ -18,12 +18,12 @@ next: gno test ./gno/r/voting/v1
 
 ## On chain
 
-| Package | Path | Status |
-| --- | --- | --- |
-| togokit, the helper package | `gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0` | not deployed yet |
-| voting, the example realm | `gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1` | not deployed yet |
+| Package | Path | Testnet (`onyx-1`) | Mainnet (`gnoland-1`) |
+| --- | --- | --- | --- |
+| togokit, the helper package | `gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0` | [live](https://onyx.testnets.gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0) | not yet |
+| voting, the example realm | `gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1` | [live](https://onyx.testnets.gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1) | not yet |
 
-Until togokit is deployed, `gno test` can only find it inside this repository, which holds its source.
+Until togokit is on mainnet, `gno test` can only find it inside this repository, which holds its source.
 
 Always check that the path in your wallet matches this table before you sign.
 
