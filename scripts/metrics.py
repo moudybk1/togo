@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Counts transactions and unique callers of a realm, from the Gno.land indexer.
 
+Only direct calls count (maketx call and gnoweb), not maketx run scripts.
+
     scripts/metrics.py gno.land/r/<ns>/voting/v1 [--testnet] [--since-height N]
 """
 import argparse
@@ -33,17 +35,18 @@ with urllib.request.urlopen(request, timeout=60) as response:
 if result.get("errors"):
     raise SystemExit(f"indexer error: {result['errors']}")
 
-transactions = result["data"]["getTransactions"] or []
-callers, functions = set(), collections.Counter()
-for tx in transactions:
-    for message in tx["messages"]:
-        call = message["value"]
-        if call.get("pkg_path") == args.pkgpath:
-            callers.add(call["caller"])
-            functions[call["func"]] += 1
+# The indexer also returns transactions without any call to the realm, so every
+# message is checked again here.
+transactions, callers, functions = 0, set(), collections.Counter()
+for tx in result["data"]["getTransactions"] or []:
+    calls = [m["value"] for m in tx["messages"] if m["value"].get("pkg_path") == args.pkgpath]
+    transactions += bool(calls)
+    for call in calls:
+        callers.add(call["caller"])
+        functions[call["func"]] += 1
 
 print(f"{args.pkgpath} on {'testnet' if args.testnet else 'mainnet'}")
-print(f"  direct transactions  {len(transactions)}")
+print(f"  direct transactions  {transactions}")
 print(f"  unique addresses     {len(callers)}")
 for name, count in functions.most_common():
     print(f"  {name:<20} {count}")
