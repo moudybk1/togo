@@ -284,7 +284,13 @@ func TestInitThenGen(t *testing.T) {
 		}
 	}
 
-	for _, bad := range []string{"nonsense = 1\n", "idl = [\n", "[accounts]\nx = \"Nope\"\n"} {
+	for _, bad := range []string{
+		"nonsense = 1\n", "idl = [\n", "[accounts]\nx = \"Nope\"\n",
+		// Typos must not leave a wrong guess in place.
+		"[accounts]\ntelemetri = \"FlumeTelemetry\"\n",
+		"[accounts]\n\"create_flume_markt.telemetry\" = \"FlumeTelemetry\"\n",
+		"[init]\n\"create_flume_market.telemetry\" = true\n", // no known type without [accounts]
+	} {
 		if err := os.WriteFile(filepath.Join(dir, "togo.toml"), []byte(bad), 0o644); err != nil {
 			t.Fatal(err)
 		}

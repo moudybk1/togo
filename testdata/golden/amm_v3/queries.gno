@@ -156,7 +156,7 @@ func (a *Observation) json() string {
 	s += "\"block_timestamp\":"
 	s += strconv.FormatUint(uint64(a.BlockTimestamp), 10)
 	s += ",\"tick_cumulative\":"
-	s += strconv.FormatInt(a.TickCumulative, 10)
+	s += togokit.JSONString(strconv.FormatInt(a.TickCumulative, 10))
 	s += ",\"padding\":"
 	s += "["
 	for i1, v1 := range a.Padding {

@@ -123,3 +123,15 @@ func TestResolve(t *testing.T) {
 		}
 	}
 }
+
+func TestBase58(t *testing.T) {
+	for want, b := range map[string][]byte{
+		"":                                 nil,
+		"11111111111111111111111111111111": make([]byte, 32),
+		"ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL": {140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142, 13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216, 219, 233, 248, 89},
+	} {
+		if got := Base58(b); got != want {
+			t.Errorf("Base58(%v) = %q, want %q", b, got, want)
+		}
+	}
+}

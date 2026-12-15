@@ -147,7 +147,7 @@ func (a *Keyed) json() string {
 	s += ",\"a_u64\":"
 	s += togokit.JSONString(strconv.FormatUint(a.AU64, 10))
 	s += ",\"a_i64\":"
-	s += strconv.FormatInt(a.AI64, 10)
+	s += togokit.JSONString(strconv.FormatInt(a.AI64, 10))
 	s += ",\"a_f32\":"
 	s += strconv.FormatFloat(float64(a.AF32), 'g', -1, 32)
 	s += ",\"a_f64\":"
@@ -210,7 +210,7 @@ func (a *Keyed) json() string {
 	if a.OI64 == nil {
 		s += "null"
 	} else {
-		s += strconv.FormatInt((*a.OI64), 10)
+		s += togokit.JSONString(strconv.FormatInt((*a.OI64), 10))
 	}
 	s += ",\"o_f32\":"
 	if a.OF32 == nil {
@@ -313,7 +313,7 @@ func (a *Keyed) json() string {
 		if i1 > 0 {
 			s += ","
 		}
-		s += strconv.FormatInt(v1, 10)
+		s += togokit.JSONString(strconv.FormatInt(v1, 10))
 	}
 	s += "]"
 	s += ",\"v_f32\":"

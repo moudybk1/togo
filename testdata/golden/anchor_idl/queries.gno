@@ -253,7 +253,7 @@ func (a *AliasAccount) json() string {
 	}
 	s += "]"
 	s += ",\"alias_external\":"
-	s += strconv.FormatInt(a.AliasExternal, 10)
+	s += togokit.JSONString(strconv.FormatInt(a.AliasExternal, 10))
 	return s + "}"
 }
 
@@ -327,7 +327,7 @@ func (a *PrimitiveAccount) json() string {
 	s += ",\"i32\":"
 	s += strconv.FormatInt(int64(a.I32), 10)
 	s += ",\"i64\":"
-	s += strconv.FormatInt(a.I64, 10)
+	s += togokit.JSONString(strconv.FormatInt(a.I64, 10))
 	s += ",\"u8\":"
 	s += strconv.FormatUint(uint64(a.U8), 10)
 	s += ",\"u16\":"
@@ -394,7 +394,7 @@ func (a *NonZeroFields) json() string {
 	s += "\"non_zero_u8\":"
 	s += strconv.FormatUint(uint64(a.NonZeroU8), 10)
 	s += ",\"non_zero_i64\":"
-	s += strconv.FormatInt(a.NonZeroI64, 10)
+	s += togokit.JSONString(strconv.FormatInt(a.NonZeroI64, 10))
 	s += ",\"option_non_zero_u32\":"
 	if a.OptionNonZeroU32 == nil {
 		s += "null"

@@ -37,7 +37,7 @@ func Markdown(p *ir.Program, togoVersion string) []byte {
 
 	w("## What an IDL does not record\n")
 	w("- [ ] Free-form `constraint = ...` checks: copy them from the Rust source")
-	w("- [ ] `close = ...`: remove the entry with the store's `Remove`")
+	w("- [ ] `close = ...`: call the store's `Remove` in the logic block; the code after it then leaves the entry removed")
 	w("- [ ] `init`, `init_if_needed` and account types: TOGO infers them and says so below. Correct a wrong guess under `[init]` or `[accounts]` in `togo.toml`")
 	w("- [ ] Lamport transfers: use `ugnot` with `chain/banker`")
 	w("- [ ] Calls to other programs (CPI): import the target realm and call it with `cross(cur)`\n")
@@ -126,10 +126,10 @@ func converted(p *ir.Program) int {
 // Checks lists the kinds of checks an instruction got.
 func Checks(ix *ir.Instruction) []string {
 	out := []string{}
-	if len(ix.Callers) > 0 {
+	has := func(f func(*ir.Account) bool) bool { return slices.ContainsFunc(ix.Accounts, f) }
+	if len(ix.Callers) > 0 || has(func(a *ir.Account) bool { return a.Signs }) {
 		out = append(out, "signer")
 	}
-	has := func(f func(*ir.Account) bool) bool { return slices.ContainsFunc(ix.Accounts, f) }
 	if has(func(a *ir.Account) bool { return a.Seeds != nil }) {
 		out = append(out, "pda")
 	}
@@ -193,7 +193,7 @@ func Summary(p *ir.Program, color bool) string {
 	for _, ix := range p.Instructions {
 		checked += len(ix.Callers)
 		for _, a := range ix.Accounts {
-			if a.Seeds != nil || len(a.Checks) > 0 {
+			if a.Seeds != nil || a.Signs || len(a.Checks) > 0 {
 				checked++
 			}
 		}

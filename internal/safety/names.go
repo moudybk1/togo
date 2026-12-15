@@ -3,6 +3,8 @@
 package safety
 
 import (
+	"math/big"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -176,6 +178,21 @@ func MarkdownText(s string) string {
 // MarkdownCode returns s as an inline code span.
 func MarkdownCode(s string) string {
 	return "`" + strings.ReplaceAll(CleanLine(s), "`", "'") + "`"
+}
+
+// Base58 encodes b the way Solana writes addresses.
+func Base58(b []byte) string {
+	const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+	var out []byte
+	for n, r, base := new(big.Int).SetBytes(b), new(big.Int), big.NewInt(58); n.Sign() > 0; {
+		n.DivMod(n, base, r)
+		out = append(out, alphabet[r.Int64()])
+	}
+	for i := 0; i < len(b) && b[i] == 0; i++ {
+		out = append(out, '1')
+	}
+	slices.Reverse(out)
+	return string(out)
 }
 
 // Printable reports whether b is valid UTF-8 made of printable characters.

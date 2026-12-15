@@ -36,7 +36,9 @@ func Increment(cur realm, counterKey string) {
 
 	// TODO(togo): logic from increment
 
-	counters.Set(counterKey, counter)
+	if counters.Has(counterKey) { // unless the logic closed it with Remove
+		counters.Set(counterKey, counter)
+	}
 }
 
 // Initialize is the Anchor instruction "initialize".

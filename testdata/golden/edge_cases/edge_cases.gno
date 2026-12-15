@@ -304,7 +304,9 @@ func Vault(cur realm) {
 
 	// TODO(togo): logic from vault
 
-	vaultAccounts.Set(vaultKey, vault)
+	if vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(vaultKey, vault)
+	}
 }
 
 // AllTypes is the Anchor instruction "all_types".
@@ -555,7 +557,9 @@ func NestedArgs(cur realm, paramsInnerId uint64, paramsInnerAliasSet bool, param
 	// TODO(togo): logic from nested_args
 	_ = authority
 
-	items.Set(itemKey, item)
+	if items.Has(itemKey) { // unless the logic closed it with Remove
+		items.Set(itemKey, item)
+	}
 }
 
 // StructLists is the Anchor instruction "struct_lists".
@@ -647,10 +651,12 @@ func Groups(cur realm, vaultKey string) {
 
 	// TODO(togo): logic from groups
 
-	if vault != nil {
+	if vault != nil && vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
 		vaultAccounts.Set(vaultKey, vault)
 	}
-	vaultAccounts.Set(commonDeepVaultKey, commonDeepVault)
+	if vaultAccounts.Has(commonDeepVaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(commonDeepVaultKey, commonDeepVault)
+	}
 }
 
 // SelfSeed is the Anchor instruction "self_seed".
@@ -667,7 +673,9 @@ func SelfSeed(cur realm, vaultKey string) {
 	_ = authority
 	_ = item
 
-	vaultAccounts.Set(vaultKey, vault)
+	if vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(vaultKey, vault)
+	}
 }
 
 // Cycle is the Anchor instruction "cycle".
@@ -699,4 +707,92 @@ func ChildOf(cur realm, missing string) {
 	// TODO(togo): logic from child_of
 	_ = missingAddress
 	_ = item
+}
+
+// SignedVault is the Anchor instruction "signed_vault".
+//
+// An existing account that signs with its own key.
+func SignedVault(cur realm, vaultKey string) {
+	// togo: instruction "signed_vault", line 1085 of the IDL
+	authority := togokit.Caller(0, cur)
+
+	// TODO(togo): vault: this account signs on Solana; a Gno transaction has one caller, so only an entry stored under the caller's address is accepted. To allow more, check a field of the entry instead
+	togokit.RequireSigner(0, cur, address(vaultKey), "vault")
+	vault := vaultAccounts.MustGet(vaultKey).(*VaultAccount)
+
+	// TODO(togo): logic from signed_vault
+	_ = authority
+
+	if vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(vaultKey, vault)
+	}
+}
+
+// OptionalSigner is the Anchor instruction "optional_signer".
+//
+// A signer that may be absent.
+func OptionalSigner(cur realm, vaultKey string) {
+	// togo: instruction "optional_signer", line 1114 of the IDL
+	// TODO(togo): optional signer: on Solana it may be absent, here it is always the caller, so its presence proves nothing
+	delegate := togokit.Caller(0, cur)
+
+	vault := vaultAccounts.MustGet(vaultKey).(*VaultAccount)
+
+	// TODO(togo): logic from optional_signer
+	_ = delegate
+
+	if vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(vaultKey, vault)
+	}
+}
+
+// PdaSigner is the Anchor instruction "pda_signer".
+//
+// A PDA that another program signs for.
+func PdaSigner(cur realm) {
+	// togo: instruction "pda_signer", line 1142 of the IDL
+	// TODO(togo): SECURITY: on Solana only the program that owns this PDA can sign for it, here any address may call; require the address of the realm that may
+	router := togokit.Caller(0, cur)
+
+	// TODO(togo): logic from pda_signer
+	_ = router
+}
+
+// ForeignPda is the Anchor instruction "foreign_pda".
+//
+// PDAs of other programs, given by address and by account.
+func ForeignPda(cur realm) {
+	// togo: instruction "foreign_pda", line 1217 of the IDL
+	authority := togokit.Caller(0, cur)
+
+	// TODO(togo): vault: PDA of another program, US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx: on Gno that data lives in the program's own realm, so import it instead
+	vaultKey := togokit.Seeds("vault", authority)
+	vault := vaultAccounts.MustGet(vaultKey).(*VaultAccount)
+	// TODO(togo): ticket: PDA of another program, other_program: on Gno that data lives in the program's own realm, so import it instead
+	ticketKey := togokit.Seeds("ticket")
+
+	// TODO(togo): logic from foreign_pda
+	_ = ticketKey
+
+	if vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(vaultKey, vault)
+	}
+}
+
+// FixedVault is the Anchor instruction "fixed_vault".
+//
+// A data account at a fixed address.
+func FixedVault(cur realm) {
+	// togo: instruction "fixed_vault", line 1325 of the IDL
+	authority := togokit.Caller(0, cur)
+
+	vaultKey := togokit.Seeds("So11111111111111111111111111111111111111112")
+	vault := vaultAccounts.MustGet(vaultKey).(*VaultAccount)
+
+	// TODO(togo): logic from fixed_vault
+	_ = authority
+
+	if vaultAccounts.Has(vaultKey) { // unless the logic closed it with Remove
+		vaultAccounts.Set(vaultKey, vault)
+	}
 }

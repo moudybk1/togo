@@ -174,7 +174,9 @@ func Update(cur realm, value uint32) {
 
 	// TODO(togo): logic from update
 
-	myAccounts.Set(myAccountKey, myAccount)
+	if myAccounts.Has(myAccountKey) { // unless the logic closed it with Remove
+		myAccounts.Set(myAccountKey, myAccount)
+	}
 }
 
 // UpdateComposite is the Anchor instruction "update_composite".
@@ -187,7 +189,9 @@ func UpdateComposite(cur realm, value uint32) {
 
 	// TODO(togo): logic from update_composite
 
-	myAccounts.Set(updateMyAccountKey, updateMyAccount)
+	if myAccounts.Has(updateMyAccountKey) { // unless the logic closed it with Remove
+		myAccounts.Set(updateMyAccountKey, updateMyAccount)
+	}
 }
 
 // UpdateNonInstructionComposite is the Anchor instruction "update_non_instruction_composite".
@@ -200,7 +204,9 @@ func UpdateNonInstructionComposite(cur realm, value uint32) {
 
 	// TODO(togo): logic from update_non_instruction_composite
 
-	myAccounts.Set(nonInstructionUpdateMyAccountKey, nonInstructionUpdateMyAccount)
+	if myAccounts.Has(nonInstructionUpdateMyAccountKey) { // unless the logic closed it with Remove
+		myAccounts.Set(nonInstructionUpdateMyAccountKey, nonInstructionUpdateMyAccount)
+	}
 }
 
 // UpdateNonInstructionComposite2 is the Anchor instruction "update_non_instruction_composite2".
@@ -213,7 +219,9 @@ func UpdateNonInstructionComposite2(cur realm, value uint32) {
 
 	// TODO(togo): logic from update_non_instruction_composite2
 
-	myAccounts.Set(nonInstructionUpdateWithDifferentIdentMyAccountKey, nonInstructionUpdateWithDifferentIdentMyAccount)
+	if myAccounts.Has(nonInstructionUpdateWithDifferentIdentMyAccountKey) { // unless the logic closed it with Remove
+		myAccounts.Set(nonInstructionUpdateWithDifferentIdentMyAccountKey, nonInstructionUpdateWithDifferentIdentMyAccount)
+	}
 }
 
 // UpdateWithOptional is the Anchor instruction "update_with_optional".
@@ -231,5 +239,7 @@ func UpdateWithOptional(cur realm, value uint32, optionalAccount string) {
 	// TODO(togo): logic from update_with_optional
 	_ = optionalAccountAddress
 
-	myAccounts.Set(myAccountKey, myAccount)
+	if myAccounts.Has(myAccountKey) { // unless the logic closed it with Remove
+		myAccounts.Set(myAccountKey, myAccount)
+	}
 }

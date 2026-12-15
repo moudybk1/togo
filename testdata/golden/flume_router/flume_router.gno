@@ -120,7 +120,9 @@ func ClaimLpShield(cur realm, collateralMint string, market string, lpPosition s
 	_ = claimedKey
 	_ = lpOwnerUsdcAddress
 
-	flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	if flumeConfigs.Has(flumeConfigKey) { // unless the logic closed it with Remove
+		flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	}
 }
 
 // CreateFlumeMarket is the Anchor instruction "create_flume_market".
@@ -177,7 +179,9 @@ func FinalizeRebind(cur realm, flumePassKey string) {
 	// TODO(togo): logic from finalize_rebind
 	_ = newWallet
 
-	flumePasses.Set(flumePassKey, flumePass)
+	if flumePasses.Has(flumePassKey) { // unless the logic closed it with Remove
+		flumePasses.Set(flumePassKey, flumePass)
+	}
 }
 
 // FundRebateSurplus is the Anchor instruction "fund_rebate_surplus".
@@ -203,7 +207,9 @@ func FundRebateSurplus(cur realm, amount uint64, collateralMint string, flumeCon
 	_ = telemetryKey
 	_ = funderUsdcAddress
 
-	flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	if flumeConfigs.Has(flumeConfigKey) { // unless the logic closed it with Remove
+		flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	}
 }
 
 // RegisterFlumePass is the Anchor instruction "register_flume_pass".
@@ -246,7 +252,9 @@ func RequestRebind(cur realm, expiryTs int64, flumeConfigKey string, flumePassKe
 	_ = newWallet
 	_ = flumeConfig
 
-	flumePasses.Set(flumePassKey, flumePass)
+	if flumePasses.Has(flumePassKey) { // unless the logic closed it with Remove
+		flumePasses.Set(flumePassKey, flumePass)
+	}
 }
 
 // ResolveMarketAdmin is the Anchor instruction "resolve_market_admin".
@@ -271,7 +279,9 @@ func ResolveMarketAdmin(cur realm, winningSide uint8, collateralMint string, mar
 	_ = authoritySignerKey
 	_ = telemetryKey
 
-	flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	if flumeConfigs.Has(flumeConfigKey) { // unless the logic closed it with Remove
+		flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	}
 }
 
 // SwapPublic is the Anchor instruction "swap_public".
@@ -315,7 +325,9 @@ func SwapPublic(cur realm, direction uint8, amountIn uint64, minOutput uint64, c
 	_ = traderNoAddress
 	_ = daoUsdcAddress
 
-	flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	if flumeConfigs.Has(flumeConfigKey) { // unless the logic closed it with Remove
+		flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	}
 }
 
 // SwapVerified is the Anchor instruction "swap_verified".
@@ -356,8 +368,12 @@ func SwapVerified(cur realm, direction uint8, amountIn uint64, minOutput uint64,
 	_ = traderNoAddress
 	_ = daoUsdcAddress
 
-	flumeConfigs.Set(flumeConfigKey, flumeConfig)
-	flumePasses.Set(flumePassKey, flumePass)
+	if flumeConfigs.Has(flumeConfigKey) { // unless the logic closed it with Remove
+		flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	}
+	if flumePasses.Has(flumePassKey) { // unless the logic closed it with Remove
+		flumePasses.Set(flumePassKey, flumePass)
+	}
 }
 
 // WithdrawTreasury is the Anchor instruction "withdraw_treasury".
@@ -383,5 +399,7 @@ func WithdrawTreasury(cur realm, collateralMint string, flumeConfigKey string, d
 	_ = telemetryKey
 	_ = destinationUsdcAddress
 
-	flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	if flumeConfigs.Has(flumeConfigKey) { // unless the logic closed it with Remove
+		flumeConfigs.Set(flumeConfigKey, flumeConfig)
+	}
 }

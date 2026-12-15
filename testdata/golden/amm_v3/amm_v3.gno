@@ -352,7 +352,9 @@ func CollectFundFee(cur realm, amount0Requested uint64, amount1Requested uint64,
 	_ = recipientTokenAccount0Address
 	_ = recipientTokenAccount1Address
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // CollectProtocolFee is the Anchor instruction "collect_protocol_fee".
@@ -386,7 +388,9 @@ func CollectProtocolFee(cur realm, amount0Requested uint64, amount1Requested uin
 	_ = recipientTokenAccount0Address
 	_ = recipientTokenAccount1Address
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // CollectRemainingRewards is the Anchor instruction "collect_remaining_rewards".
@@ -411,7 +415,9 @@ func CollectRemainingRewards(cur realm, rewardIndex uint8, funderTokenAccount st
 	_ = rewardTokenVaultAddress
 	_ = rewardVaultMintAddress
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // CreateAmmConfig is the Anchor instruction "create_amm_config".
@@ -558,8 +564,12 @@ func DecreaseLiquidity(cur realm, amount0Min uint64, amount1Min uint64, nftAccou
 	_ = recipientTokenAccount0Address
 	_ = recipientTokenAccount1Address
 
-	personalPositionStates.Set(personalPositionKey, personalPosition)
-	poolStates.Set(poolStateKey, poolState)
+	if personalPositionStates.Has(personalPositionKey) { // unless the logic closed it with Remove
+		personalPositionStates.Set(personalPositionKey, personalPosition)
+	}
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // DecreaseLiquidityV2 is the Anchor instruction "decrease_liquidity_v2".
@@ -602,8 +612,12 @@ func DecreaseLiquidityV2(cur realm, amount0Min uint64, amount1Min uint64, nftAcc
 	_ = vault0MintAddress
 	_ = vault1MintAddress
 
-	personalPositionStates.Set(personalPositionKey, personalPosition)
-	poolStates.Set(poolStateKey, poolState)
+	if personalPositionStates.Has(personalPositionKey) { // unless the logic closed it with Remove
+		personalPositionStates.Set(personalPositionKey, personalPosition)
+	}
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // IncreaseLiquidity is the Anchor instruction "increase_liquidity".
@@ -643,8 +657,12 @@ func IncreaseLiquidity(cur realm, amount0Max uint64, amount1Max uint64, nftAccou
 	_ = tokenVault0Address
 	_ = tokenVault1Address
 
-	poolStates.Set(poolStateKey, poolState)
-	personalPositionStates.Set(personalPositionKey, personalPosition)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
+	if personalPositionStates.Has(personalPositionKey) { // unless the logic closed it with Remove
+		personalPositionStates.Set(personalPositionKey, personalPosition)
+	}
 }
 
 // IncreaseLiquidityV2 is the Anchor instruction "increase_liquidity_v2".
@@ -694,8 +712,12 @@ func IncreaseLiquidityV2(cur realm, amount0Max uint64, amount1Max uint64, baseFl
 	_ = vault0MintAddress
 	_ = vault1MintAddress
 
-	poolStates.Set(poolStateKey, poolState)
-	personalPositionStates.Set(personalPositionKey, personalPosition)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
+	if personalPositionStates.Has(personalPositionKey) { // unless the logic closed it with Remove
+		personalPositionStates.Set(personalPositionKey, personalPosition)
+	}
 }
 
 // InitializeReward is the Anchor instruction "initialize_reward".
@@ -731,7 +753,9 @@ func InitializeReward(cur realm, paramOpenTime uint64, paramEndTime uint64, fund
 	_ = operationState
 	_ = rewardTokenVaultKey
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // OpenPosition is the Anchor instruction "open_position".
@@ -779,7 +803,9 @@ func OpenPosition(cur realm, tickLowerIndex int32, tickUpperIndex int32, tickArr
 	_ = tokenVault0Address
 	_ = tokenVault1Address
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // OpenPositionV2 is the Anchor instruction "open_position_v2".
@@ -839,7 +865,9 @@ func OpenPositionV2(cur realm, tickLowerIndex int32, tickUpperIndex int32, tickA
 	_ = vault0MintAddress
 	_ = vault1MintAddress
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // OpenPositionWithToken22Nft is the Anchor instruction "open_position_with_token22_nft".
@@ -898,7 +926,9 @@ func OpenPositionWithToken22Nft(cur realm, tickLowerIndex int32, tickUpperIndex 
 	_ = vault0MintAddress
 	_ = vault1MintAddress
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // SetRewardParams is the Anchor instruction "set_reward_params".
@@ -927,7 +957,9 @@ func SetRewardParams(cur realm, rewardIndex uint8, openTime uint64, endTime uint
 	_ = ammConfig
 	_ = operationState
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // Swap is the Anchor instruction "swap".
@@ -964,8 +996,12 @@ func Swap(cur realm, amount uint64, otherAmountThreshold uint64, isBaseInput boo
 	_ = outputVaultAddress
 	_ = tickArrayAddress
 
-	poolStates.Set(poolStateKey, poolState)
-	observationStates.Set(observationStateKey, observationState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
+	if observationStates.Has(observationStateKey) { // unless the logic closed it with Remove
+		observationStates.Set(observationStateKey, observationState)
+	}
 }
 
 // SwapRouterBaseIn is the Anchor instruction "swap_router_base_in".
@@ -1024,8 +1060,12 @@ func SwapV2(cur realm, amount uint64, otherAmountThreshold uint64, isBaseInput b
 	_ = inputVaultMintAddress
 	_ = outputVaultMintAddress
 
-	poolStates.Set(poolStateKey, poolState)
-	observationStates.Set(observationStateKey, observationState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
+	if observationStates.Has(observationStateKey) { // unless the logic closed it with Remove
+		observationStates.Set(observationStateKey, observationState)
+	}
 }
 
 // TransferRewardOwner is the Anchor instruction "transfer_reward_owner".
@@ -1047,7 +1087,9 @@ func TransferRewardOwner(cur realm, newOwner string, poolStateKey string) {
 	_ = authority
 	_ = newOwnerAddress
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // UpdateAmmConfig is the Anchor instruction "update_amm_config".
@@ -1073,7 +1115,9 @@ func UpdateAmmConfig(cur realm, param uint8, value uint32, ammConfigKey string) 
 	// TODO(togo): logic from update_amm_config
 	_ = owner
 
-	ammConfigs.Set(ammConfigKey, ammConfig)
+	if ammConfigs.Has(ammConfigKey) { // unless the logic closed it with Remove
+		ammConfigs.Set(ammConfigKey, ammConfig)
+	}
 }
 
 // UpdateOperationAccount is the Anchor instruction "update_operation_account".
@@ -1100,7 +1144,9 @@ func UpdateOperationAccount(cur realm, param uint8, keys string) {
 	_ = owner
 	_ = keysList
 
-	operationStates.Set(operationStateKey, operationState)
+	if operationStates.Has(operationStateKey) { // unless the logic closed it with Remove
+		operationStates.Set(operationStateKey, operationState)
+	}
 }
 
 // UpdatePoolStatus is the Anchor instruction "update_pool_status".
@@ -1120,7 +1166,9 @@ func UpdatePoolStatus(cur realm, status uint8, poolStateKey string) {
 	// TODO(togo): logic from update_pool_status
 	_ = authority
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }
 
 // UpdateRewardInfos is the Anchor instruction "update_reward_infos".
@@ -1135,5 +1183,7 @@ func UpdateRewardInfos(cur realm, poolStateKey string) {
 
 	// TODO(togo): logic from update_reward_infos
 
-	poolStates.Set(poolStateKey, poolState)
+	if poolStates.Has(poolStateKey) { // unless the logic closed it with Remove
+		poolStates.Set(poolStateKey, poolState)
+	}
 }

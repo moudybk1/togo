@@ -203,6 +203,9 @@ func strangerFails(ix *ir.Instruction) string {
 		if a.Kind != ir.Stored || a.Optional {
 			continue
 		}
+		if a.Signs {
+			return "Unauthorized (100)"
+		}
 		if fromCaller[a.KeyVar] && !a.Init {
 			return "AccountNotFound (102)"
 		}

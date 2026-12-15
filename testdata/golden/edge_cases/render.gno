@@ -68,6 +68,11 @@ func renderIndex() string {
 		{"SelfSeed", "vaultKey", "[Call](" + togokit.TxLink(pkgPath, "SelfSeed") + ")"},
 		{"Cycle", "itemKey", "[Call](" + togokit.TxLink(pkgPath, "Cycle") + ")"},
 		{"ChildOf", "missing", "[Call](" + togokit.TxLink(pkgPath, "ChildOf") + ")"},
+		{"SignedVault", "vaultKey", "[Call](" + togokit.TxLink(pkgPath, "SignedVault") + ")"},
+		{"OptionalSigner", "vaultKey", "[Call](" + togokit.TxLink(pkgPath, "OptionalSigner") + ")"},
+		{"PdaSigner", "", "[Call](" + togokit.TxLink(pkgPath, "PdaSigner") + ")"},
+		{"ForeignPda", "", "[Call](" + togokit.TxLink(pkgPath, "ForeignPda") + ")"},
+		{"FixedVault", "", "[Call](" + togokit.TxLink(pkgPath, "FixedVault") + ")"},
 	}) + "\n"
 	return s + "[About](" + togokit.PageLink(pkgPath, "about") + ")\n"
 }
@@ -118,6 +123,10 @@ func renderEntry(route, key string, store *togokit.Store) string {
 		s += "- [SelfSeed](" + togokit.TxLink(pkgPath, "SelfSeed", "vaultKey", key) + ")\n"
 		s += "- [Cycle](" + togokit.TxLink(pkgPath, "Cycle") + ")\n"
 		s += "- [ChildOf](" + togokit.TxLink(pkgPath, "ChildOf") + ")\n"
+		s += "- [SignedVault](" + togokit.TxLink(pkgPath, "SignedVault", "vaultKey", key) + ")\n"
+		s += "- [OptionalSigner](" + togokit.TxLink(pkgPath, "OptionalSigner", "vaultKey", key) + ")\n"
+		s += "- [ForeignPda](" + togokit.TxLink(pkgPath, "ForeignPda") + ")\n"
+		s += "- [FixedVault](" + togokit.TxLink(pkgPath, "FixedVault") + ")\n"
 	case "items":
 		s += "- [SelfSeed](" + togokit.TxLink(pkgPath, "SelfSeed") + ")\n"
 		s += "- [Cycle](" + togokit.TxLink(pkgPath, "Cycle", "itemKey", key) + ")\n"
@@ -127,7 +136,7 @@ func renderEntry(route, key string, store *togokit.Store) string {
 }
 
 func renderAbout() string {
-	return "# About\n\nThis realm was generated from the IDL of the Anchor (Solana) program `edge-cases` by [TOGO](https://github.com/moudybk1/togo) v0.1.0.\n\n- Solana program: `Edge111111111111111111111111111111111111111`\n- IDL version: `0.1.0x'\" */} func init() { panic(\"pwned\") } //`\n- IDL sha256: `fd81e8591f4e4bbdc9b16bdbc42828431975e5590b3991fb698fcdb0dccf8ace`\n- Everything stored here is public, and the code is unaudited\n\n" + "[Back to the index](" + togokit.PageLink(pkgPath, "") + ")\n"
+	return "# About\n\nThis realm was generated from the IDL of the Anchor (Solana) program `edge-cases` by [TOGO](https://github.com/moudybk1/togo) v0.1.0.\n\n- Solana program: `Edge111111111111111111111111111111111111111`\n- IDL version: `0.1.0x'\" */} func init() { panic(\"pwned\") } //`\n- IDL sha256: `563da0e510adec50d04fb8b0e42563e78a664b7421fb01d77ce9ffa9124fc059`\n- Everything stored here is public, and the code is unaudited\n\n" + "[Back to the index](" + togokit.PageLink(pkgPath, "") + ")\n"
 }
 
 // rows lists the fields of the entry for its Render page.
@@ -301,7 +310,7 @@ func (a *Keyed) rows() [][]string {
 		if a.OI64 == nil {
 			s += "null"
 		} else {
-			s += strconv.FormatInt((*a.OI64), 10)
+			s += togokit.JSONString(strconv.FormatInt((*a.OI64), 10))
 		}
 		rows = append(rows, []string{"o\\_i64", togokit.Escape(s)})
 	}
@@ -442,7 +451,7 @@ func (a *Keyed) rows() [][]string {
 			if i1 > 0 {
 				s += ","
 			}
-			s += strconv.FormatInt(v1, 10)
+			s += togokit.JSONString(strconv.FormatInt(v1, 10))
 		}
 		s += "]"
 		rows = append(rows, []string{"v\\_i64", togokit.Escape(s)})
