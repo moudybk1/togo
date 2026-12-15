@@ -75,7 +75,7 @@ echo "realm    $realm  ($(cat "$stage"/voting/* | wc -c) bytes)"
 echo
 echo "Check both paths twice. They can never be changed or deleted."
 read -r -p "Deploy? Type yes: " answer
-[ "$answer" = yes ] || die "cancelled"
+[[ ${answer,,} =~ ^[[:space:]]*y(es)?[[:space:]]*$ ]] || die "cancelled, nothing was sent"
 
 deploy() { # path, folder, maximum storage deposit
   local path=$1 state
