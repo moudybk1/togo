@@ -1,0 +1,19 @@
+TOGO
+Copyright 2026 The TOGO authors
+
+Licensed under the Apache License, Version 2.0.
+
+Third-party material in this repository:
+
+- testdata/idl/anchor_*.json, testdata/idl/amm_v3.json and
+  testdata/invalid/legacy.json are test IDLs copied from the Anchor repository
+  (https://github.com/solana-foundation/anchor), Apache License 2.0. amm_v3
+  describes Raydium's concentrated liquidity program. The realms under
+  testdata/golden with the same names are generated from them.
+
+The togo command is built with github.com/BurntSushi/toml (MIT License).
+
+togokit imports gno.land/p/nt/avl/v0 and gno.land/p/moul/txlink/v0, which are
+already deployed on Gno.land and are not part of this repository.
+
+TOGO is not affiliated with or endorsed by Anchor, Solana, Raydium or Gno.land.

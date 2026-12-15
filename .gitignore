@@ -1,0 +1,17 @@
+# Keys and secrets never belong here
+*.env
+.env*
+*keypair*.json
+*.mnemonic
+.gnokey/
+keys/
+
+# Local planning documents
+*.pdf
+/submission/
+
+# Build output
+/togo
+/dist/
+target/
+.anchor/

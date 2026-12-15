@@ -1,0 +1,15 @@
+name: Port request
+description: Suggest an Anchor program to port
+labels: [port]
+body:
+  - type: input
+    id: program
+    attributes: { label: Program, description: Name and repository }
+    validations: { required: true }
+  - type: textarea
+    id: idl
+    attributes: { label: IDL, description: Attach it or link to it }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why it would be useful on Gno.land }
