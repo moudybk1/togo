@@ -13,7 +13,7 @@ Third-party material in this repository:
 
 The togo command is built with github.com/BurntSushi/toml (MIT License).
 
-togokit imports gno.land/p/nt/avl/v0 and gno.land/p/moul/txlink/v0, which are
+togokit imports gno.land/p/nt/bptree/v0 and gno.land/p/moul/txlink/v0, which are
 already deployed on Gno.land and are not part of this repository.
 
 TOGO is not affiliated with or endorsed by Anchor, Solana, Raydium or Gno.land.

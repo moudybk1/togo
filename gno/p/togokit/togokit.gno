@@ -14,7 +14,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"gno.land/p/nt/avl/v0"
+	"gno.land/p/nt/bptree/v0"
 )
 
 // Code identifies an error raised by togokit itself. Turn it into an error with
@@ -144,13 +144,20 @@ func Seeds(parts ...any) string {
 //
 // Keep every Store in an unexported package variable and never return it:
 // whoever holds a *Store can call Set and Remove on it.
+//
+// It wraps a B+ tree rather than an avl.Tree, because many entries share one
+// stored node: adding one locks a little over half the storage deposit.
 type Store struct {
-	tree avl.Tree
+	tree *bptree.BPTree
 }
 
-// NewStore returns an empty store.
+// storeFanout is the number of entries per tree node. Larger nodes make a long
+// store slightly cheaper and the first entry of every store dearer.
+const storeFanout = 16
+
+// NewStore returns an empty store. A Store must be made with NewStore.
 func NewStore() *Store {
-	return &Store{}
+	return &Store{tree: bptree.NewBPTreeN(storeFanout)}
 }
 
 // Has reports whether key is present.
@@ -201,7 +208,7 @@ func (s *Store) Size() int {
 
 // IterateByPrefix calls fn for each entry whose key starts with prefix, in key
 // order, until fn returns true. The walk is not bounded: stop it from fn when
-// the number of entries is controlled by users.
+// the number of entries is controlled by users. fn must not change the store.
 func (s *Store) IterateByPrefix(prefix string, fn func(key string, v any) bool) {
 	// end is the smallest key after every key that starts with prefix, or ""
 	// (no upper bound) when there is none.
@@ -216,7 +223,7 @@ func (s *Store) IterateByPrefix(prefix string, fn func(key string, v any) bool) 
 }
 
 // Page calls fn for at most limit entries starting at offset, in key order,
-// until fn returns true.
+// until fn returns true. fn must not change the store.
 func (s *Store) Page(offset, limit int, fn func(key string, v any) bool) {
 	if offset < 0 || limit <= 0 || offset >= s.tree.Size() {
 		return

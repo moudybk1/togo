@@ -15,7 +15,7 @@ A Gno realm **is** its state. Its package variables persist between transactions
 | Program | Realm, at `gno.land/r/...` |
 | Library crate | Pure package, at `gno.land/p/...` |
 | Account data | Package variables |
-| Many accounts of one type | One `avl.Tree` (a `togokit.Store`) |
+| Many accounts of one type | One tree (a `togokit.Store`, which wraps `p/nt/bptree`) |
 | PDA | A key in that tree. It has no address and no bump |
 | `invoke_signed` | Nothing to do: a realm always acts as its own address |
 | `Signer` | `cur.Previous().Address()`, the direct caller |
@@ -60,7 +60,7 @@ togokit.RequireEq(string(poll.Authority), string(caller), "has_one: authority")
 - **Returning a pointer gives away control.** A caller that gets a pointer to your state can call its methods. Return copies or strings.
 - **Everyone can read everything.** There is no private state.
 - **Iteration costs gas.** Page through trees; never loop over data users can grow without a bound.
-- **Storage adds up.** An `avl.Tree` entry costs about 0.2 GNOT or more in deposit, and each top-level function of a package about 0.08 GNOT.
+- **Storage adds up.** In our measurements a small struct costs about 0.18 GNOT of deposit per entry in a `togokit.Store` and 0.31 in an `avl.Tree`, the first entry of a store about 0.45, and each top-level function of a package about 0.08.
 - **Deployment is in two steps.** A new package is stored first, and becomes usable when the network's approver has checked it, usually within seconds.
 
 ## Commands
