@@ -143,9 +143,18 @@ func (g *generator) instruction(f *file, ix *ir.Instruction) {
 			b.p("")
 			first = false
 		}
-		set := fmt.Sprintf("%s.Set(%s, %s)", a.Store.Var, a.KeyVar, a.Var)
+		var when []string
 		if a.Optional {
-			set = "if " + a.Var + " != nil {\n" + set + "\n}"
+			when = append(when, a.Var+" != nil")
+		}
+		note := ""
+		if !a.Init {
+			when = append(when, fmt.Sprintf("%s.Has(%s)", a.Store.Var, a.KeyVar))
+			note = " // unless the logic closed it with Remove"
+		}
+		set := fmt.Sprintf("%s.Set(%s, %s)", a.Store.Var, a.KeyVar, a.Var)
+		if len(when) > 0 {
+			set = "if " + strings.Join(when, " && ") + " {" + note + "\n" + set + "\n}"
 		}
 		b.p("%s", set)
 	}
@@ -153,6 +162,13 @@ func (g *generator) instruction(f *file, ix *ir.Instruction) {
 		b.p("return result")
 	}
 	b.p("}\n")
+}
+
+// signs checks that an account which signs on Solana is the caller's own.
+func (b *body) signs(a *ir.Account) {
+	if a.Signs {
+		b.p("togokit.RequireSigner(0, cur, address(%s), %s)", a.KeyVar, strconv.Quote(safety.CleanLine(a.Path)))
+	}
 }
 
 // load prints how an account is found, checked and bound to its variable.
@@ -194,6 +210,7 @@ func (b *body) load(a *ir.Account) {
 			b.use(uses...)
 			b.p("togokit.RequireEq(%s, %s, %s)", a.KeyVar, call, strconv.Quote("seeds: "+safety.CleanLine(a.Path)))
 		}
+		b.signs(a)
 		switch {
 		case a.Init:
 			b.p("%s.MustNotExist(%s) // init\n%s = &%s{}", store, a.KeyVar, a.Var, typ)
@@ -209,6 +226,7 @@ func (b *body) load(a *ir.Account) {
 			b.use(uses...)
 			b.p("%s := %s", a.KeyVar, call)
 		}
+		b.signs(a)
 		switch {
 		case a.Init:
 			b.p("%s.MustNotExist(%s) // init\n%s := &%s{}", store, a.KeyVar, a.Var, typ)

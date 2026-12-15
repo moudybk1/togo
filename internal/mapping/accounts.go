@@ -244,6 +244,11 @@ func (b *builder) resolve(n *node) bool {
 	a := &ir.Account{IDLName: n.src.Name, Path: n.path, Writable: n.src.Writable, Optional: n.src.Optional}
 	label := safety.CleanLine(n.path)
 	base := safety.Camel(n.path)
+	if p := b.otherProgram(n); p != "" {
+		what := "PDA of another program, " + p + ": on Gno that data lives in the program's own realm, so import it instead"
+		a.Todos = append(a.Todos, label+": "+what)
+		b.note(ir.Todo, "%s: %s", label, what)
+	}
 	switch {
 	case n.program:
 		b.m.prog.Warn("W005", fmt.Sprintf("program account %q dropped", label))
@@ -266,6 +271,16 @@ func (b *builder) resolve(n *node) bool {
 			b.note(ir.Todo, "%s: second signer; a Gno transaction has one caller, so this is the caller too", label)
 		} else {
 			b.note(ir.Done, "%s: signer, checked with cur.Previous()", label)
+		}
+		if n.src.Optional {
+			what := "optional signer: on Solana it may be absent, here it is always the caller, so its presence proves nothing"
+			a.Todos = append(a.Todos, what)
+			b.note(ir.Todo, "%s: %s", label, what)
+		}
+		if n.src.PDA != nil {
+			what := "SECURITY: on Solana only the program that owns this PDA can sign for it, here any address may call; require the address of the realm that may"
+			a.Todos = append(a.Todos, what)
+			b.note(ir.Todo, "%s: %s", label, what)
 		}
 		if n.src.Address != "" {
 			b.fixAddress(a, n)
@@ -315,6 +330,30 @@ func (b *builder) resolve(n *node) bool {
 	return true
 }
 
+// otherProgram names the program that owns the PDA n, or returns "" when it is
+// the one being converted or n is no PDA of interest.
+func (b *builder) otherProgram(n *node) string {
+	if n.program || n.ata || n.src.PDA == nil || n.src.PDA.Program == nil || n.src.Signer && n.typ == "" {
+		return ""
+	}
+	p := n.src.PDA.Program
+	address := ""
+	if p.Kind == "const" {
+		address = safety.Base58(p.Value)
+	} else if y := n.scope.find(p.Path); p.Kind == "account" && y != nil {
+		address = y.src.Address
+	}
+	switch {
+	case address == b.m.doc.Address && address != "":
+		return ""
+	case address == "":
+		return safety.CleanLine(p.Path)
+	case knownPrograms[address] != "":
+		return knownPrograms[address] + " (" + address + ")"
+	}
+	return safety.CleanLine(address)
+}
+
 func dropReason(a *idl.Account) string {
 	switch {
 	case a.Address == "11111111111111111111111111111111" || a.Name == "system_program":
@@ -362,6 +401,7 @@ func (b *builder) stored(n *node, a *ir.Account, label, base string) bool {
 	case n.src.PDA == nil && n.src.Address != "":
 		a.Seeds = []ir.Expr{{Code: strconv.Quote(safety.CleanLine(n.src.Address))}}
 		byKey = false
+		b.note(ir.Info, "%s: fixed Solana address %s, used as its store key", label, safety.CleanLine(n.src.Address))
 	case n.src.PDA != nil:
 		seeds, problem := b.seeds(n)
 		if problem == "" {
@@ -374,8 +414,24 @@ func (b *builder) stored(n *node, a *ir.Account, label, base string) bool {
 	default:
 		b.note(ir.Info, "%s: no PDA; the caller passes the key of a %s", label, a.Store.Type.Name)
 	}
+	if n.src.PDA != nil && n.src.Address != "" {
+		what := "the IDL also fixes its Solana address, " + safety.CleanLine(n.src.Address) + "; that is not checked"
+		a.Todos = append(a.Todos, label+": "+what)
+		b.note(ir.Todo, "%s: %s", label, what)
+	}
+	// A new account signs with a throwaway key, so only existing ones matter.
+	if n.src.Signer && !a.Init {
+		what := "SECURITY: this account signs on Solana and nothing here checks that; require the caller to be who may use it"
+		if a.Signs = byKey; a.Signs {
+			what = "this account signs on Solana; a Gno transaction has one caller, so only an entry stored under the caller's address is accepted. To allow more, check a field of the entry instead"
+		}
+		a.Todos = append(a.Todos, label+": "+what)
+		b.note(ir.Todo, "%s: %s", label, what)
+	}
 	if a.Optional {
 		a.KeyVar = b.param(base+"Key", "string", `""`)
+	} else if a.Signs {
+		a.KeyVar = b.param(base+"Key", "string", b.callerSample())
 	} else if byKey {
 		a.KeyVar = b.param(base+"Key", "string", b.samples.scalar(&ir.Type{Kind: ir.String}))
 	} else {
@@ -428,6 +484,17 @@ func (b *builder) stored(n *node, a *ir.Account, label, base string) bool {
 		}
 	}
 	return true
+}
+
+// callerSample returns the address the generated test calls from, as a string.
+func (b *builder) callerSample() string {
+	sample := "string(caller)"
+	for _, c := range b.ix.Callers {
+		if c.Address != "" {
+			sample = strconv.Quote(c.Address)
+		}
+	}
+	return sample
 }
 
 // lostRelations reports has_one constraints on accounts without known data:

@@ -4,8 +4,10 @@ package mapping
 
 import (
 	"fmt"
+	"maps"
 	"math/big"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -104,6 +106,9 @@ func Map(doc *idl.IDL, opts Options) (*ir.Program, error) {
 		all[&doc.Instructions[i]] = m.collect(&doc.Instructions[i])
 	}
 	m.init = m.inferInit(all)
+	if err := m.checkOverrides(all); err != nil {
+		return nil, err
+	}
 	for i := range doc.Instructions {
 		m.instruction(&doc.Instructions[i], p.Instructions[i], all[&doc.Instructions[i]])
 	}
@@ -122,6 +127,34 @@ func Map(doc *idl.IDL, opts Options) (*ir.Program, error) {
 		ix.Test = m.scope.Take("Test"+ix.Name, "Func")
 	}
 	return p, nil
+}
+
+// checkOverrides refuses keys of [accounts] and [init] that match nothing. A
+// typo would otherwise leave the wrong guess in place without a word.
+func (m *Mapper) checkOverrides(all map[*idl.Instruction][]*node) error {
+	typed, writable := map[string]bool{}, map[string]bool{}
+	for ix, nodes := range all {
+		for _, n := range nodes {
+			if n.program || n.ata {
+				continue
+			}
+			typed[n.path], typed[ix.Name+"."+n.path] = true, true
+			if n.typ != "" && n.src.Writable {
+				writable[n.path], writable[ix.Name+"."+n.path] = true, true
+			}
+		}
+	}
+	for _, key := range slices.Sorted(maps.Keys(m.opts.Accounts)) {
+		if !typed[key] {
+			return fmt.Errorf("config: [accounts] %q matches no account that can hold data; write \"account\" or \"instruction.account\" as in the IDL", key)
+		}
+	}
+	for _, key := range slices.Sorted(maps.Keys(m.opts.Init)) {
+		if !writable[key] {
+			return fmt.Errorf("config: [init] %q matches no writable account with a known type; write \"account\" or \"instruction.account\" as in the IDL", key)
+		}
+	}
+	return nil
 }
 
 func (m *Mapper) accountTypes() {
@@ -213,6 +246,9 @@ func (m *Mapper) instruction(src *idl.Instruction, ix *ir.Instruction, nodes []*
 
 // callerNote warns when nothing in the IDL restricts who may call.
 func (b *builder) callerNote() {
+	if slices.ContainsFunc(b.ix.Accounts, func(a *ir.Account) bool { return a.Signs }) {
+		return
+	}
 	if len(b.ix.Callers) == 0 {
 		b.note(ir.Info, "no signer in the IDL: anyone may call this function")
 		return

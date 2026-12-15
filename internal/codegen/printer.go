@@ -122,12 +122,12 @@ func scalar(t *ir.Type, x string) (string, bool) {
 }
 
 // json writes statements that append x, as JSON, to the string variable s.
-// Unsigned 64-bit integers become strings: JSON readers such as JavaScript
-// cannot hold them exactly.
+// 64-bit integers become strings: JSON readers such as JavaScript cannot hold
+// them exactly.
 func (f *file) json(t *ir.Type, x string, depth int) {
 	if str, ok := scalar(t, x); ok {
 		quoted := t.Kind == ir.String || t.Kind == ir.Address || t.Kind == ir.Bytes || t.Kind == ir.Array || t.Kind == ir.Defined
-		if quoted || t.Kind == ir.Uint && t.Bits == 64 {
+		if quoted || (t.Kind == ir.Int || t.Kind == ir.Uint) && t.Bits == 64 {
 			str = "togokit.JSONString(" + str + ")"
 		}
 		f.p("s += %s", str)

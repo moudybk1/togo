@@ -240,11 +240,12 @@ func cmdGen(args []string, stdout, stderr io.Writer, write bool) error {
 		return nil
 	}
 	fmt.Fprintf(stdout, "written: %s (%d files)\n", filepath.ToSlash(dir), len(files))
+	// From inside the folder, gno needs no gnowork.toml at the project root.
+	next := "gno test ."
 	if s.noTests {
-		fmt.Fprintf(stdout, "next: gno lint ./%s\n", filepath.ToSlash(dir))
-	} else {
-		fmt.Fprintf(stdout, "next: gno test ./%s\n", filepath.ToSlash(dir))
+		next = "gno lint ."
 	}
+	fmt.Fprintf(stdout, "next: cd %s && %s\n", filepath.ToSlash(dir), next)
 	return nil
 }
 

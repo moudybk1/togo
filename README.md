@@ -13,7 +13,7 @@ IDL voting v0.1.0 (spec 0.1.0)
   ok  PDA seeds and signer checks generated for 8 accounts
   !!  3 TODOs: instruction logic and more (see MIGRATION.md)
 written: gno/r/voting/v1 (8 files)
-next: gno test ./gno/r/voting/v1
+next: cd gno/r/voting/v1 && gno test .
 ```
 
 ## On chain
@@ -23,7 +23,7 @@ next: gno test ./gno/r/voting/v1
 | togokit, the helper package | `gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0` | [live](https://onyx.testnets.gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0) | not yet |
 | voting, the example realm | `gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1` | [live](https://onyx.testnets.gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1) | not yet |
 
-Until togokit is on mainnet, `gno test` can only find it inside this repository, which holds its source.
+Until togokit is on mainnet, `gno` has to download it from the testnet: see the [Quickstart](#quickstart).
 
 Always check that the path in your wallet matches this table before you sign.
 
@@ -48,8 +48,16 @@ togo init
 togo gen
 ```
 ```bash
-gno test ./gno/r/<package>/v1
+cd gno/r/<package>/v1
 ```
+```bash
+gno mod download -remote-overrides gno.land=https://rpc.onyx.testnets.gno.land:443
+```
+```bash
+gno test .
+```
+
+The download is only needed once, and only until togokit is on mainnet.
 
 The tests pass right away. Then open `MIGRATION.md` in the new folder and fill in each `TODO(togo)`.
 
@@ -65,7 +73,7 @@ Only IDLs in the Anchor 0.30+ format work. Convert an older one first with `anch
 | `Signer` | the caller: `togokit.Caller(0, cur)` |
 | `has_one` | `togokit.RequireEq(...)` |
 | `init` | `store.MustNotExist(key)`, then `Set` |
-| `mut` | `store.MustGet(key)`, then `Set` |
+| `mut` | `store.MustGet(key)`, then `Set` unless your logic called `Remove` |
 | read-only account | `store.MustGet(key)`, used as a copy |
 | struct arguments | flattened into simple parameters, so gnoweb can call the function |
 | `#[event]` | an `emit<Name>` function using `chain.Emit` |
@@ -81,7 +89,7 @@ Everything below is marked `TODO(togo)` or listed in MIGRATION.md. Nothing is dr
 - **Inferred.** An IDL does not record account types or `init`. TOGO matches types by name and works out `init` from the other instructions, tells you, and lets you correct it in `togo.toml`.
 - **Not in the IDL.** `constraint = ...`, `close`, lamport transfers and CPI have to be ported by hand.
 - **Not supported in v0.1.** `u128` and wider integers, enums with data, generics, and SPL tokens (use GRC20).
-- **One signer.** A Gno transaction has one caller. Every extra signer is bound to the same address.
+- **One signer.** A Gno transaction has one caller. Every extra signer is bound to the same address, and an account that signs for itself must be stored under that address.
 - **MsgRun-only.** A function that takes a fixed array or a list of structs can only be called with `gnokey maketx run`.
 
 Generated code and togokit are unaudited. Everything a realm stores is public.
@@ -132,6 +140,8 @@ telemetry = "FlumeTelemetry"  # account name = account type
 [init]
 "deposit.vault" = false       # instruction.account
 ```
+
+A name that matches no account is an error, so a typo cannot go unnoticed.
 
 ## togokit
 

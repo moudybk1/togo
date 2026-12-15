@@ -522,6 +522,84 @@ func TestChildOf(cur realm, t *testing.T) {
 	ChildOf(cross(cur), missing)
 }
 
+func TestSignedVault(cur realm, t *testing.T) {
+	resetStores()
+	vaultKey := string(caller)
+	authority := caller
+
+	// The accounts the instruction expects to find.
+	vault := &VaultAccount{}
+	vaultAccounts.Set(vaultKey, vault)
+	_ = authority
+
+	// Another address is refused.
+	testing.SetRealm(testing.NewUserRealm(stranger))
+	uassert.AbortsContains(t, cur, "Unauthorized (100)", func() { SignedVault(cross(cur), vaultKey) })
+
+	testing.SetRealm(testing.NewUserRealm(caller))
+	SignedVault(cross(cur), vaultKey)
+	uassert.True(t, vaultAccounts.Has(vaultKey))
+}
+
+func TestOptionalSigner(cur realm, t *testing.T) {
+	resetStores()
+	vaultKey := "s1"
+	delegate := caller
+
+	// The accounts the instruction expects to find.
+	vault := &VaultAccount{}
+	vaultAccounts.Set(vaultKey, vault)
+	_ = delegate
+
+	testing.SetRealm(testing.NewUserRealm(caller))
+	OptionalSigner(cross(cur), vaultKey)
+	uassert.True(t, vaultAccounts.Has(vaultKey))
+}
+
+func TestPdaSigner(cur realm, t *testing.T) {
+	resetStores()
+	router := caller
+	_ = router
+
+	testing.SetRealm(testing.NewUserRealm(caller))
+	PdaSigner(cross(cur))
+}
+
+func TestForeignPda(cur realm, t *testing.T) {
+	resetStores()
+	authority := caller
+
+	// The accounts the instruction expects to find.
+	vaultKey := togokit.Seeds("vault", authority)
+	vault := &VaultAccount{}
+	vaultAccounts.Set(vaultKey, vault)
+	ticketKey := togokit.Seeds("ticket")
+	_ = ticketKey
+
+	// Another address is refused.
+	testing.SetRealm(testing.NewUserRealm(stranger))
+	uassert.AbortsContains(t, cur, "AccountNotFound (102)", func() { ForeignPda(cross(cur)) })
+
+	testing.SetRealm(testing.NewUserRealm(caller))
+	ForeignPda(cross(cur))
+	uassert.True(t, vaultAccounts.Has(vaultKey))
+}
+
+func TestFixedVault(cur realm, t *testing.T) {
+	resetStores()
+	authority := caller
+
+	// The accounts the instruction expects to find.
+	vaultKey := togokit.Seeds("So11111111111111111111111111111111111111112")
+	vault := &VaultAccount{}
+	vaultAccounts.Set(vaultKey, vault)
+	_ = authority
+
+	testing.SetRealm(testing.NewUserRealm(caller))
+	FixedVault(cross(cur))
+	uassert.True(t, vaultAccounts.Has(vaultKey))
+}
+
 func TestRender(t *testing.T) {
 	resetStores()
 	uassert.True(t, strings.HasPrefix(Render(""), "# EdgeCases\n"))

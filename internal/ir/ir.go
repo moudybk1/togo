@@ -241,6 +241,7 @@ type Account struct {
 	Init     bool
 	Writable bool
 	Optional bool
+	Signs    bool // the account itself must sign: its key must be the caller's address
 
 	Param   string // Plain: parameter holding the address
 	Related bool   // some has_one check verifies the address

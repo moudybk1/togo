@@ -57,7 +57,9 @@ func AddCandidate(cur realm, pollId uint64, name string) {
 
 	// TODO(togo): logic from add_candidate
 
-	polls.Set(pollKey, poll)
+	if polls.Has(pollKey) { // unless the logic closed it with Remove
+		polls.Set(pollKey, poll)
+	}
 	candidates.Set(candidateKey, candidate)
 }
 
@@ -94,5 +96,7 @@ func Vote(cur realm, pollId uint64, candidateName string) {
 	_ = voter
 	_ = poll
 
-	candidates.Set(candidateKey, candidate)
+	if candidates.Has(candidateKey) { // unless the logic closed it with Remove
+		candidates.Set(candidateKey, candidate)
+	}
 }
