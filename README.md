@@ -22,10 +22,8 @@ next: cd gno/r/voting/v1 && gno test .
 
 | Package | Path | Testnet (`onyx-1`) | Mainnet (`gnoland-1`) |
 | --- | --- | --- | --- |
-| togokit, the helper package | `gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0` | [live](https://onyx.testnets.gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0) | not yet |
-| voting, the example realm | `gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1` | [live](https://onyx.testnets.gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1) | not yet |
-
-Until togokit is on mainnet, `gno` has to download it from the testnet: see the [Quickstart](#quickstart).
+| togokit, the helper package | `gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0` | [live](https://onyx.testnets.gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0) | [live](https://gno.land/p/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/togokit/v0) |
+| voting, the example realm | `gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1` | [live](https://onyx.testnets.gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1) | [live](https://gno.land/r/g1hk6d0z97e9s0n2mknqxtuh4pq48d2a3shqu673/voting/v1) |
 
 Always check that the path in your wallet matches this table before you sign.
 
@@ -53,15 +51,10 @@ togo gen
 cd gno/r/<package>/v1
 ```
 ```bash
-gno mod download -remote-overrides gno.land=https://rpc.onyx.testnets.gno.land:443
-```
-```bash
 gno test .
 ```
 
-The download is only needed once, and only until togokit is on mainnet.
-
-The tests pass right away. Then open `MIGRATION.md` in the new folder and fill in each `TODO(togo)`.
+The first run downloads togokit from mainnet. The tests pass right away. Then open `MIGRATION.md` in the new folder and fill in each `TODO(togo)`.
 
 Only IDLs in the Anchor 0.30+ format work. Convert an older one first with `anchor idl convert`.
 
