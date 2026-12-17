@@ -61,7 +61,7 @@ togokit.RequireEq(string(poll.Authority), string(caller), "has_one: authority")
 - **Everyone can read everything.** There is no private state.
 - **Iteration costs gas.** Page through trees; never loop over data users can grow without a bound.
 - **Storage adds up.** In our measurements a small struct costs about 0.18 GNOT of deposit per entry in a `togokit.Store` and 0.31 in an `avl.Tree`, the first entry of a store about 0.45, and each top-level function of a package about 0.08.
-- **Deployment is in two steps.** A new package is stored first, and becomes usable when the network's approver has checked it, usually within seconds.
+- **Deployment is in two steps.** A new package is stored first, and becomes usable when the network's approver has checked and enabled it: within seconds on testnet, an hour or more on mainnet.
 
 ## Commands
 
