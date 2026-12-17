@@ -20,9 +20,9 @@ die() { echo "error: $*" >&2; exit 1; }
 [ $# -eq 2 ] || { sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 1; }
 network=$1 key=$2
 case $network in
-  local)   chain=dev       rpc=${RPC:-http://127.0.0.1:26657} web=http://127.0.0.1:8888 ;;
-  testnet) chain=onyx-1    rpc=https://rpc.onyx.testnets.gno.land:443 web=https://onyx.testnets.gno.land ;;
-  mainnet) chain=gnoland-1 rpc=https://rpc.gno.land:443 web=https://gno.land ;;
+  local)   chain=dev       rpc=${RPC:-http://127.0.0.1:26657} web=http://127.0.0.1:8888 gpas= ;;
+  testnet) chain=onyx-1    rpc=https://rpc.onyx.testnets.gno.land:443 web=https://onyx.testnets.gno.land gpas=https://gpas.onyx.testnets.gno.land ;;
+  mainnet) chain=gnoland-1 rpc=https://rpc.gno.land:443 web=https://gno.land gpas=https://gpas.gno.land ;;
   *) die "unknown network '$network' (use local, testnet or mainnet)" ;;
 esac
 command -v gnokey >/dev/null || die "gnokey is not on your PATH (it is usually in ~/go/bin)"
@@ -66,6 +66,16 @@ status() {
     *) die "could not read the status of $1: $out" ;;
   esac
 }
+# The approver's verdict for a package, such as "in review queue" or
+# "passed, enabling at <time>", read from its status page. Empty if unknown.
+verdict() {
+  [ -n "$gpas" ] || return 0
+  local v t
+  v=$(curl -fsS --max-time 15 "$gpas/?path=$1" 2>/dev/null | sed -n "s#.*>$1</a></td><td>\([^<]*\)</td>.*#\1#p" | head -1) || true
+  t=$(sed -n 's/.*enabling at \([0-9TZ:-]*\).*/\1/p' <<<"$v")
+  [ -n "$t" ] && t=$(date -d "$t" '+%Y-%m-%d %H:%M %Z' 2>/dev/null) && v="$v (your time: $t)"
+  echo "$v"
+}
 
 echo "network  $network ($chain)"
 echo "key      $key"
@@ -86,6 +96,7 @@ deploy() { # path, folder, maximum storage deposit
       -chainid "$chain" -remote "$rpc" ${GNOKEY_FLAGS:-} "$key"
   else
     echo "already deployed: $path ($state)"
+    [ "$state" = inert ] && [ -n "$gpas" ] && echo "approver: $(verdict "$path")"
   fi
   echo -n "waiting for approval of $path "
   for _ in $(seq 60); do
@@ -94,7 +105,17 @@ deploy() { # path, folder, maximum storage deposit
     sleep 3
   done
   echo
-  die "still not live. See why at https://gpas.latest.testnets.gno.land (testnet), then run this script again"
+  local v
+  v=$(verdict "$path")
+  {
+    echo "not live yet: $path"
+    echo "The transaction is on chain. The network's approver must enable the package"
+    echo "first; on mainnet that takes an hour or more after it passes the checks."
+    [ -n "$v" ] && echo "approver: $v"
+    [ -n "$gpas" ] && echo "status:   $gpas/?path=$path"
+    echo "Once it is live, run this script again: it skips what is already deployed."
+  } >&2
+  exit 1
 }
 deploy "$kit" "$stage/togokit" 3000000ugnot
 deploy "$realm" "$stage/voting" 4000000ugnot
