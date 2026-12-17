@@ -6,7 +6,7 @@ TOGO (read "to Go") reads the IDL of an Anchor (Solana) program and writes a nat
 
 It writes the skeleton, not your logic. Instruction bodies are not in an IDL, so you port those yourself.
 
-**[Watch the demo video](https://youtu.be/KF1ed8zymI8)** (3 minutes)
+**[Visit the website](https://moudybk1.github.io/togo/)** and **[watch the demo video](https://youtu.be/KF1ed8zymI8)** (3 minutes)
 
 ```text
 $ togo gen --idl target/idl/voting.json --ns g1...
