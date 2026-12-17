@@ -4,6 +4,8 @@
 [![Release](https://img.shields.io/github/v/release/moudybk1/togo)](https://github.com/moudybk1/togo/releases/latest)
 [![License](https://img.shields.io/github/license/moudybk1/togo)](LICENSE)
 
+[![TOGO: port Anchor programs to Gno.land realms in one command](site/og.png)](https://moudybk1.github.io/togo/)
+
 **Bring your Anchor program to Gno.land with one command.**
 
 TOGO (read "to Go") reads the IDL of an Anchor (Solana) program and writes a native [Gno](https://docs.gno.land) realm: account structs and stores, one function per instruction with its signer, PDA and `has_one` checks, tests, a clickable gnoweb page, and a report of everything it could not convert.
