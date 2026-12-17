@@ -36,6 +36,11 @@ gno lint ./... && gno test ./...
 | `internal/seeds` | Go mirror of `togokit.Seeds`, for fuzzing |
 | `gno/p/togokit` | the on-chain helper package |
 | `gno/r/voting/v1` | the example realm |
+| `examples/voting-anchor` | the Anchor program the example realm was ported from |
+| `testdata` | the IDL corpus, the golden realms generated from it, and invalid IDLs |
+| `docs` | the Solana to Gno cheat sheet |
+| `scripts` | deployment, namespace and metrics helpers |
+| `site` | the landing page, published to GitHub Pages by `.github/workflows/pages.yml` |
 
 ## Add an IDL to the corpus
 
